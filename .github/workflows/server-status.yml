@@ -1,0 +1,20 @@
+name: Server status
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mysite-server-maintenance
+  cancel-in-progress: false
+jobs:
+  status:
+    if: github.event.repository.private == true && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Linux, X64, mysite-production]
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Read server status
+        shell: bash
+        run: bash ops/server-status.sh

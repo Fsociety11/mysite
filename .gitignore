@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.sql
+*.sql.gz
+*.dump
+backups/
+uploads/
+node_modules/
+.credentials*
+.runner
+_diag/
+_work/

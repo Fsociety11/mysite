@@ -1,0 +1,27 @@
+name: Check setup scripts
+on:
+  push:
+    branches: [main]
+    paths: ['ops/**', '.github/workflows/**']
+  pull_request:
+    paths: ['ops/**', '.github/workflows/**']
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate shell scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n ops/bootstrap-runner.sh ops/server-status.sh
+          bash ops/bootstrap-runner.sh --help
+          if bash ops/bootstrap-runner.sh; then
+            echo 'Installer must reject missing arguments.' >&2
+            exit 1
+          fi
